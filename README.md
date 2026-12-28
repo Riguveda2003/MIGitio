@@ -1,120 +1,74 @@
+# Migitio - AI Voice Assistant
 
-# Migitio
+Migitio is an AI-powered voice assistant that answers inbound customer calls.
+It sounds like a knowledgeable, polite professional, not an automated menu.
+It is honest about being AI, and it works alongside the human team: routine
+questions are resolved on the call, and anything that needs a person is
+recorded for follow-up.
 
-Migitio is an inbound AI voice assistant built on Sarvam's Samvaad platform.
-It answers customer calls in their own language, resolves routine requests
-on the call, and hands anything bigger to the human team as a recorded
-follow-up.
+## Call Migitio
 
-## What Migitio does
+| Line | Number |
+|------|--------|
+| Primary | +91 80 6427 8455 |
+| Alternate (if busy) | +91 80 6427 8654 |
 
-- Answers inbound calls 24/7 on +91 80 6427 8455.
-- Answers questions from verified business information only. It never
-  invents a price, policy, timing or address.
-- Captures bookings and leads: it does not check live availability, so it
-  records the request, name and contact number, and the team confirms.
-- Records callback requests when a human is needed.
-- Is honest about being AI, and never claims to be a person.
+Both lines are live 24x7. No install needed, just dial.
+
+## What Migitio handles
+
+- **Questions**: products and services, timings, locations, availability, and
+  general support, answered from verified business information only.
+- **Bookings and interest**: Migitio confirms what you need, collects your
+  name and contact number with your permission, and the team confirms the
+  arrangement.
+- **Callback requests**: if you need a person, Migitio records your name,
+  number, preferred callback time, and the reason, so the team can reach you.
+- **Handover to humans**: anything beyond the agent's scope, such as refunds,
+  disputes, or anything needing authorisation, is passed to a person.
+
+Migitio never states a price, policy, or commitment it was not given, and it
+never leaves a caller with nowhere to go.
 
 ## Languages
 
-Migitio supports 11 languages. Calls start in Hindi, and the agent
-auto-switches to whichever language the caller speaks, even mid-sentence.
+Migitio starts in **Hindi** and switches automatically when you speak any of
+these: Bengali, English, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi,
+Tamil, or Telugu. Mixing Hindi and English in one sentence is fine.
 
-| Language | Code |
-|---|---|
-| Hindi (default) | hi |
-| English | en |
-| Bengali | bn |
-| Gujarati | gu |
-| Kannada | kn |
-| Malayalam | ml |
-| Marathi | mr |
-| Odia | or |
-| Punjabi | pa |
-| Tamil | ta |
-| Telugu | te |
+## What to expect on a call
 
-## How a call flows
+1. Migitio greets you and listens while you state the reason for calling in
+   your own words.
+2. It confirms your request before acting on it, and asks one clarifying
+   question when a request could mean two things.
+3. Important details such as names, numbers, and times are repeated back once
+   before they are relied on.
+4. At the end, Migitio confirms what was handled, states any next step, and
+   asks whether anything else is needed.
 
-1. Call connects and Migitio greets the caller.
-2. Caller states the reason in their own words; no menu, no checklist first.
-3. Migitio paraphrases and confirms the request before acting on it.
-4. Routine questions are answered on the call.
-5. Bookings, leads and callbacks are captured with name and contact number,
-   confirmed back once.
-6. Refunds, disputes, safety issues or an unhappy caller go to a human route:
-   a callback request with a one-line summary.
-7. Every call ends with the caller clear on what happens next.
+You can interrupt Migitio at any time; it stops and responds to what you said.
+If you go quiet, it checks in gently and will not hang up on you mid-thought.
 
-After the call, the platform classifies the outcome automatically
-(resolved, callback_requested, appointment_booked, lead_captured,
-information_provided, unresolved) and writes a short summary.
+## What happens after the call
 
-## Architecture
+Every call is summarised automatically and classified by outcome:
 
-| Component | Value |
-|---|---|
-| Platform | Sarvam Samvaad (voice agent, v2v) |
-| Agent ID | `Conversatio-78c77413-c0af` |
-| Live version | 3 |
-| Organisation | `01a2a73d-30cb-7ad4-9274-31a37f8c3219` |
-| Workspace | `01a2a73d-30d0-78b6-8886-1229a8ed3bb9` |
-| Inbound line | +91 80 6427 8455 (connection `0ed057e2-6d-408ce0cf-1f1a`) |
-| Deployment | 24/7 inbound |
+| Outcome | Meaning |
+|---------|---------|
+| resolved | The request was fully answered on the call |
+| callback_requested | A callback was recorded with contact details |
+| appointment_booked | A booking or appointment was arranged |
+| lead_captured | Interest was expressed and contact details were shared |
+| information_provided | Only general information was shared |
+| unresolved | The need was not met and no follow-up was recorded |
 
-### Call handling
+This gives the team a clear picture of every call without reading transcripts.
 
-- Maximum call length: 15 minutes.
-- Callers can interrupt Migitio mid-sentence; it stops and responds.
-- Voicemail detection is on.
-- Silence handling: a check-in at 7 seconds, a reassurance at 15, and a
-  graceful end at 30.
+## Call settings
 
-### Variables
-
-| Name | Type | Role |
-|---|---|---|
-| `user_name` | string | Call-start input, caller's name when known |
-| `call_summary` | string | Output, 1-2 line summary written after the call |
-| `call_outcome` | enum | Output, how the call ended, for reporting |
-
-## Triggering calls from code
-
-The agent runs on the platform; this repo drives it. Any client that can
-call the outbound API can trigger a call from +91 80 6427 8455.
-
-Prerequisite: an API key from the Sarvam console, exported as
-`SARVAM_API_KEY`.
-
-`migitio_call.py` in this repo places one call:
-
-```bash
-python migitio_call.py +919876543210 "Priya"
-```
-
-The endpoint is
-`POST https://apps.sarvam.ai/api/outbounds/v1/orgs/{org}/workspaces/{workspace}/outbounds`
-with `app_config` (agent id, version 3, connection) and `user_config`
-(destination number). Optional `agent_variables.user_name` personalises the
-call.
-
-## Repository layout
-
-```
-migitio/
-├── README.md          This file
-├── migitio_call.py    Outbound call trigger script
-└── .gitignore         Keep API keys out of the repo
-```
-
-## Operations
-
-- **Analytics**: call outcomes, connectivity and transcripts are visible in
-  the Samvaad console under the agent's analytics.
-- **Editing the agent**: conversation rules, languages, voice and call
-  handling are edited in the console; changes are committed as a new
-  version, and the deployment is pointed at it.
-- **Do-not-call**: numbers on the workspace DND list are never dialled by
-  any campaign from this agent.
-```
+- Maximum call length: 15 minutes
+- Voicemail detection: enabled
+- Silence handling: three gentle check-ins (7s, 15s, 30s) before ending the
+  call
+- Outbound calls: supported on the same deployment for campaigns when needed
