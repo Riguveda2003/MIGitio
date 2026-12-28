@@ -9,15 +9,31 @@ follow-up.
 ## What Migitio does
 
 - Answers inbound calls 24/7 on +91 80 6427 8455.
-- Speaks the caller's language: Hindi first, with automatic switching across
-  10 more languages (English, Bengali, Gujarati, Kannada, Malayalam, Marathi,
-  Odia, Punjabi, Tamil, Telugu).
 - Answers questions from verified business information only. It never
   invents a price, policy, timing or address.
 - Captures bookings and leads: it does not check live availability, so it
   records the request, name and contact number, and the team confirms.
 - Records callback requests when a human is needed.
 - Is honest about being AI, and never claims to be a person.
+
+## Languages
+
+Migitio supports 11 languages. Calls start in Hindi, and the agent
+auto-switches to whichever language the caller speaks, even mid-sentence.
+
+| Language | Code |
+|---|---|
+| Hindi (default) | hi |
+| English | en |
+| Bengali | bn |
+| Gujarati | gu |
+| Kannada | kn |
+| Malayalam | ml |
+| Marathi | mr |
+| Odia | or |
+| Punjabi | pa |
+| Tamil | ta |
+| Telugu | te |
 
 ## How a call flows
 
