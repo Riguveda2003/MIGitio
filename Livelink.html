@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migitio AI, Voice Assistant Demo</title>
+  <meta name="description" content="Live demo of Migitio, a multilingual AI voice assistant built on Sarvam Samvaad. Sarvam Year-End Hackathon." />
+  <style>
+    :root { --ink: #101828; --muted: #475467; --brand: #4f46e5; --bg: #f8fafc; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+    .hero { max-width: 720px; margin: 0 auto; padding: 64px 24px 32px; text-align: center; }
+    .badge { display: inline-block; font-size: 13px; color: var(--brand); background: #eef2ff;
+             border-radius: 999px; padding: 6px 14px; margin-bottom: 16px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin-bottom: 12px; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 540px; margin: 0 auto 28px; }
+    .cta { display: inline-block; background: var(--brand); color: #fff; text-decoration: none;
+           font-weight: 600; padding: 14px 28px; border-radius: 12px; font-size: 16px; }
+    .hint { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .cards { max-width: 720px; margin: 32px auto 64px; padding: 0 24px;
+             display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card { background: #fff; border: 1px solid #e4e7ec; border-radius: 14px; padding: 18px; }
+    .card h3 { font-size: 15px; margin-bottom: 6px; }
+    .card p { font-size: 14px; color: var(--muted); }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 40px; }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <span class="badge">Sarvam Year-End Hackathon</span>
+    <h1>Talk to Migitio, a multilingual AI voice assistant</h1>
+    <p class="sub">
+      Migitio answers customer questions, captures callback requests, and hands off
+      to humans when needed. Speak naturally, it understands mixed Hindi and English.
+    </p>
+    <a class="cta" href="#talk">Talk to Migitio</a>
+    <p class="hint">Allow microphone access when your browser asks. A click starts the conversation.</p>
+  </main>
+
+  <section class="cards">
+    <div class="card"><h3>Multilingual</h3><p>Hindi, English, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu.</p></div>
+    <div class="card"><h3>Voice-first</h3><p>Real-time speech conversations with natural interruptions, powered by Sarvam.</p></div>
+    <div class="card"><h3>Grounded answers</h3><p>Responds only from verified FAQ content, and records follow-ups for the team.</p></div>
+  </section>
+
+  <!-- ===== PASTE THE "DEPLOY WITH CODE > EMBED" SNIPPET FOR MIGITIO HERE ===== -->
+
+  <footer>Built on Sarvam Samvaad. Migitio is an AI assistant; no personal data is collected on this page.</footer>
+</body>
+</html>
