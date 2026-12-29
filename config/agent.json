@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "display_name": "Migitio",
+    "app_id": "Conversatio-78c77413-c0af",
+    "org_id": "01a2a73d-30cb-7ad4-9274-31a37f8c3219",
+    "workspace_id": "01a2a73d-30d0-78b6-8886-1229a8ed3bb9",
+    "version": 8,
+    "direction": "inbound"
+  },
+  "languages": {
+    "initial": "Hindi",
+    "supported": [
+      "Hindi",
+      "Bengali",
+      "English",
+      "Gujarati",
+      "Kannada",
+      "Malayalam",
+      "Marathi",
+      "Odia",
+      "Punjabi",
+      "Tamil",
+      "Telugu"
+    ],
+    "auto_switching": true
+  },
+  "voice": {
+    "internal_id": "01a0cf16-91b2-7d4a-9565-165855db219c",
+    "pace": 1.0
+  },
+  "call_handling": {
+    "max_call_duration_seconds": 900,
+    "allow_interrupt_during_playback": true,
+    "agent_can_end_interaction": true,
+    "voicemail_detection": true,
+    "call_transfer": "not configured",
+    "silence_nudges_seconds": [
+      7,
+      15,
+      30
+    ]
+  },
+  "variables": {
+    "call_summary": "string",
+    "call_outcome": [
+      "resolved",
+      "callback_requested",
+      "appointment_booked",
+      "lead_captured",
+      "information_provided",
+      "unresolved"
+    ]
+  },
+  "knowledge_base": {
+    "name": "migitio-ai-faq",
+    "id": "01a2c103-c935-7f93-9e54-93a7bb7864fc"
+  }
+}
